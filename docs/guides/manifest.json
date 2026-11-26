@@ -216,12 +216,6 @@
     "description": "PICO-8 is a fantasy console: 128x128 screen, 16 colours (+16 \"secret\" ones), 4-channel audio, Lua 5.2-derived dialect, carts saved as plain-text `.p8`"
   },
   {
-    "name": "my-supervisor",
-    "type": "guide",
-    "title": "my-supervisor",
-    "description": "Install and setup notes for my-supervisor, a PowerShell supervisor that keeps one `claude remote-control --spawn worktree` server per project running"
-  },
-  {
     "name": "project-voltron-docker",
     "type": "guide",
     "title": "Project Voltron — Docker Agent Setup",
@@ -400,6 +394,12 @@
     "type": "concept",
     "title": "Coplay MCP execute_script marks the active Unity scene dirty after every call",
     "description": "Coplay's execute_script calls MarkSceneDirty on the active scene after each script, so Scene.isDirty is meaningless in Coplay-driven workflows; compar"
+  },
+  {
+    "name": "fp-melee-swing-authoring",
+    "type": "concept",
+    "title": "Authoring weighty first-person melee swings from keyframes",
+    "description": "Describe swing keys as handle direction plus swing axis so the blade always faces the direction of travel. Weight comes from timing (about 80% wind-up"
   },
   {
     "name": "globally-registered-process-cwd-trap",
