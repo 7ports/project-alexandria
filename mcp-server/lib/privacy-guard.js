@@ -186,7 +186,7 @@ function derivePersonalTerms({ repoRoot = REPO_ROOT, configDir = CONFIG_DIR } = 
 
 function termRegex(term) {
   if (term.startsWith('re:')) return new RegExp(term.slice(3), 'gi');
-  // "my-project" also matches "my-project", "my-project" and "my-project".
+  // "project-atlas" also matches "Project Atlas", "project_atlas" and "projectatlas".
   const body = term.split(/[-_ ]+/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[-_ ]?');
   return new RegExp(`(?<![A-Za-z0-9])${body}(?![A-Za-z0-9])`, 'gi');
 }

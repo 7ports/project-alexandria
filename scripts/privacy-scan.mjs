@@ -33,9 +33,15 @@ const SKIP = [
   /^docs\/data\//, /^docs\/(guides|concepts|articles|references)\/.+\.md$/,
   // The guard's own tests build fixtures that are meant to trip it.
   /^mcp-server\/test\/privacy-guard\.test\.js$/,
+  // Local agent-runtime state (Voltron analyses, logs); not published content.
+  /^\.voltron\//,
 ];
 
-const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf-8' })
+// Tracked files plus untracked-but-not-ignored ones: a new file is exactly what a pre-commit scan
+// must see (the guard's own source once leaked through a scan that only read tracked files).
+// --generic (CI) sees a fresh checkout, where the two sets are the same.
+const lsArgs = ['ls-files', '-z', '--cached', '--others', '--exclude-standard'];
+const files = execFileSync('git', lsArgs, { cwd: ROOT, encoding: 'utf-8' })
   .split('\0').filter((f) => f && !SKIP.some((re) => re.test(f)));
 
 let total = 0;
