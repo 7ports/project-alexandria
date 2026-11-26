@@ -26,6 +26,7 @@ const { chunk } = require('./chunker');
 const { embedPassage } = require('./embedder');
 const { upsertDoc } = require('./index-store');
 const { syncCommitAndPush } = require('./git-sync');
+const { assertPublishable } = require('./privacy-guard');
 const {
   REPO_ROOT,
   TYPE_DIRS,
@@ -150,9 +151,16 @@ async function writeKnowledge(input, opts = {}) {
   const body = String(content == null ? '' : content);
   const existed = fs.existsSync(absPath);
 
+  // 0. Privacy gate. Alexandria is a public repo and every write is committed and pushed, so
+  //    the content contract is ENFORCED here, on the one write path every tool uses: the slug,
+  //    frontmatter and body are scanned for personal or private details before anything touches
+  //    disk. Throws PrivacyError (nothing written) listing each finding and how to genericise it.
+  const composed = composeFrontmatter(meta, body);
+  assertPublishable(name + '\n' + composed, relPath, opts.privacy);
+
   // 1. Source-of-record on disk.
   fs.mkdirSync(absDir, { recursive: true });
-  fs.writeFileSync(absPath, composeFrontmatter(meta, body), 'utf-8');
+  fs.writeFileSync(absPath, composed, 'utf-8');
 
   // 2. Embed-on-write: keep the local read surface correct immediately.
   //    `indexed` is the honesty flag: null = not attempted (no store), true =

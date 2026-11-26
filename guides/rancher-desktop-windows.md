@@ -117,7 +117,7 @@ Always run winget from **PowerShell**, not Git Bash.
 
 ## Confirmed Working State / Docker Build Gotchas
 
-These gotchas were discovered and fixed during a real build session (my-project, 2026-04-05, Windows 10 + WSL2 + Rancher Desktop 1.22.0).
+These gotchas were discovered and fixed during a real build session (2026-04-05, Windows 10 + WSL2 + Rancher Desktop 1.22.0).
 
 ### Gotcha 1: `.dockerignore` must NOT exclude `src/`
 
@@ -174,16 +174,16 @@ The full sequence that gets you from bare Windows to a working `docker build`:
 
 ---
 
-## Usage for this project (my-project)
+## Example: build and run a server image
 ```bash
 # Build the server image (from project root)
-docker build -t my-project-api ./server
+docker build -t my-api ./server
 
 # Test run locally
 docker run --rm -p 3001:3001 \
   -e AISSTREAM_API_KEY=your_key_here \
   -e CORS_ORIGIN=http://localhost:5173 \
-  my-project-api
+  my-api
 
 # Verify the health check
 curl http://localhost:3001/api/health

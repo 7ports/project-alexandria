@@ -102,6 +102,8 @@ Alexandria is strictly for **non-project-specific, reusable knowledge**. Before 
 - "Our deploy key lives at `/home/jdoe/.ssh/prod_deploy`." *(path + secret location)*
 - "The `Invoice` model has a `taxJurisdiction` FK to `Region`." *(project data model)*
 - "Set `STRIPE_KEY=sk_live_...` in the CI secrets." *(credential)*
+- "Discovered while building the Harbor Tracker app (`project-atlas`), April 2026." *(provenance line: names a project. Say "verified on <platform/version>" instead)*
+- "`C:\Users\alice\repos\my-app` failed to build" or "ask Alice" *(a person's name, username or home path)*
 
 **Genericise instead of skipping:** "our `acme-prod` build OOMs" → "Node builds OOM on large repos until you set `NODE_OPTIONS=--max-old-space-size=<MB>`."
 

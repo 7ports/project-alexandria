@@ -334,9 +334,3 @@ wscat -c wss://stream.aisstream.io/v0/stream
 
 Once connected, paste the subscription message manually to verify your API key and bounding box produce data.
 
----
-
-## Discovered In
-
-a vehicle-tracking app (my-project) — April 2026
-Backend: Node.js 20, Express 5, `ws` 8.x, deployed to Fly.io (region: yyz)

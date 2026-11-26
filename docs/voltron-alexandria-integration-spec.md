@@ -2,7 +2,7 @@
 
 **Status:** Ready to implement (in project-voltron, not this repo)
 **Target repo:** `project-voltron` — on the user's machine at
-`/path/to/project-voltron`
+`<path/to/project-voltron>`
 **Scope:** Doc/contract only. **No MCP code change.** This repo (project-alexandria) cannot read or edit
 project-voltron, so every change below is specified at the interface/contract level for a Voltron-side PR
 that the user will land themselves.

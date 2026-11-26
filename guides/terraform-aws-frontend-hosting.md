@@ -247,7 +247,7 @@ resource "aws_cloudfront_distribution" "frontend" {
 
 > **Gotcha #4 — SPA routing requires custom_error_response:** Without the 404→200 error response mapping, navigating directly to a React route like `/vessels/123` returns a 403 from S3 (object not found). Add both 403 and 404 mappings returning `index.html` with status 200.
 
-> **Gotcha #5 — PriceClass_100 vs PriceClass_All:** `PriceClass_100` serves from North America and Europe only. For a Toronto-focused app this is fine and cheaper. Use `PriceClass_All` only if you need low-latency globally.
+> **Gotcha #5 — PriceClass_100 vs PriceClass_All:** `PriceClass_100` serves from North America and Europe only. For an app whose users are in North America or Europe this is fine and cheaper. Use `PriceClass_All` only if you need low-latency globally.
 
 ---
 

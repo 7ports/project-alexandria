@@ -253,6 +253,10 @@ Alexandria is strictly for **non-project-specific, reusable documentation**. A g
 - "Our deploy key lives at `/home/jdoe/.ssh/prod_deploy`." *(path + secret location)*
 - "The `Invoice` model has a `taxJurisdiction` FK to `Region`." *(project data model)*
 - "Set `STRIPE_KEY=sk_live_...` in the CI secrets." *(credential)*
+- "Discovered while building the Harbor Tracker app (`project-atlas`), April 2026." *(provenance line: names a project. Say "verified on <platform/version>" instead)*
+- "`C:\Users\alice\repos\my-app` failed to build" or "ask Alice" *(a person's name, username or home path)*
+
+**Enforced, not advisory.** The MCP server scans every write and refuses content with home-directory paths, email addresses, public IPs, credentials, AWS account IDs, or the user's personal terms (OS username, hostname, git identity, names of sibling repositories, and a local deny list in `~/.alexandria/deny-terms.txt`). Only a human may exempt a term, in `~/.alexandria/allow-terms.txt`. `node scripts/privacy-scan.mjs` runs the same check over every tracked file; CI runs it on every push and pull request.
 
 **Genericise instead of skipping:** "our `acme-prod` build OOMs" → "Node builds OOM on large repos until you set `NODE_OPTIONS=--max-old-space-size=<MB>`."
 

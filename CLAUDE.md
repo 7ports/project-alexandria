@@ -4,6 +4,7 @@ This is a living tooling documentation repository. It contains setup guides for 
 
 ## Key Rules
 
+- **This repo is PUBLIC; no personal or private details, ever.** No names, usernames, emails, home-directory paths, hostnames, IPs, secrets, personal domains, or names of the owner's other projects/repos/games, and no provenance lines ("Discovered in <project>", "Used in <project>"). Examples use invented names (Alice, Project Atlas, example.com). The MCP server enforces this on every write (`mcp-server/lib/privacy-guard.js` refuses and writes nothing); for hand edits run `node scripts/privacy-scan.mjs` before committing (`sync-docs.sh` runs it; CI runs the generic half and blocks the Pages deploy). Personal terms come from the local machine and `~/.alexandria/deny-terms.txt`; only the human user edits `~/.alexandria/allow-terms.txt`. Never commit either file or print their contents into the repo.
 - **Always update guides** when setting up new tooling or discovering fixes
 - **`docs/index.html` is now dynamic** — the doc count badge and cards are rendered from `docs/guides/manifest.json` at page load. You do NOT need to manually edit `docs/index.html` when adding or removing docs. Run `scripts/sync-docs.sh` instead to regenerate the manifest and README.
 - **All four content types are published** — guides, concepts, articles and references are copied into `docs/<dir>/` by `scripts/publish-content.sh` and listed in the manifest with a `type` field. Directory `README.md` files are never published or indexed.

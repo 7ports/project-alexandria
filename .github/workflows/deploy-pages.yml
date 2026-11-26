@@ -45,6 +45,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Alexandria is public. Refuse to publish if any tracked file carries personal or private
+      # details (home paths with usernames, emails, public IPs, credentials). Runs before the
+      # build so a leak never reaches the site. Pure Node, no install needed.
+      - name: Privacy scan
+        run: node scripts/privacy-scan.mjs --generic
+
       - name: Build site
         run: |
           # Copy every content type into docs/ so it is deployed (guides -> docs/guides,

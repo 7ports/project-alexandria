@@ -176,7 +176,7 @@ function noResultsText(label, term, mode) {
 // Surfaced to every client on `initialize` (SDK: server/index.js returns options.instructions).
 // Universal push of Alexandria's recall-before / record-after / boundary contract.
 const ALEXANDRIA_INSTRUCTIONS =
-  "Alexandria is a shared, project-agnostic knowledge base. **Recall before acting:** call `recall_context`/`search_knowledge` before any tool setup or non-trivial technical decision. **Record after:** after (1) setting up a tool, (2) fixing a non-obvious error, (3) finding a version/platform gotcha, (4) getting a tricky config/command/API right, (5) at session close, or (6) understanding *why* something works — a design pattern, trade-off, or architecture insight — call `write_knowledge`/`update_guide` — recording is the default, not an afterthought. For (6), record a concept (`type: concept`); for a longer synthesized narrative across several sources, record an article (`type: article`). Templates: `get_template`. **Boundary:** record ONLY general knowledge that would help an unrelated project. If a finding names a host/path/secret/client/project, genericise it (`<your-project>`, `<API_KEY>`, `<path/to/repo>`) and record the general lesson; never record the specifics — those stay in the project's CLAUDE.md.";
+  "Alexandria is a shared, project-agnostic knowledge base. **Recall before acting:** call `recall_context`/`search_knowledge` before any tool setup or non-trivial technical decision. **Record after:** after (1) setting up a tool, (2) fixing a non-obvious error, (3) finding a version/platform gotcha, (4) getting a tricky config/command/API right, (5) at session close, or (6) understanding *why* something works — a design pattern, trade-off, or architecture insight — call `write_knowledge`/`update_guide` — recording is the default, not an afterthought. For (6), record a concept (`type: concept`); for a longer synthesized narrative across several sources, record an article (`type: article`). Templates: `get_template`. **Boundary (enforced):** Alexandria is a PUBLIC repo. Record ONLY general knowledge that would help an unrelated project. Never write people's names, usernames, emails, home paths, hostnames, IPs, secrets, personal domains, or the names of the user's projects/repos/games — not even as provenance ('Discovered in <project>', 'Used in <project>'). Writes containing such details are REFUSED by the server; genericise and retry, never disguise a term or edit ~/.alexandria/*-terms.txt (human-only). If a finding names a host/path/secret/client/project, genericise it (`<your-project>`, `<API_KEY>`, `<path/to/repo>`) and record the general lesson; never record the specifics — those stay in the project's CLAUDE.md.";
 
 const server = new McpServer(
   {
@@ -354,7 +354,7 @@ server.tool(
 // Tool: Update or create a guide
 server.tool(
   "update_guide",
-  "Update an existing guide or create a new one in Project Alexandria. Use this to keep documentation current as you learn new things about tool setup. Call this after any write-back trigger (tool setup, non-obvious fix, version/platform gotcha, tricky config, session close, or a conceptual lesson — when you understood WHY something works, record a concept; for a longer synthesized narrative, an article). Record ONLY general, project-agnostic knowledge; genericise host/path/secret/client/project specifics first.",
+  "Update an existing guide or create a new one in Project Alexandria. Use this to keep documentation current as you learn new things about tool setup. Call this after any write-back trigger (tool setup, non-obvious fix, version/platform gotcha, tricky config, session close, or a conceptual lesson — when you understood WHY something works, record a concept; for a longer synthesized narrative, an article). Record ONLY general, project-agnostic knowledge; genericise host/path/secret/client/project specifics first. Alexandria is PUBLIC: the server REFUSES content containing names, usernames, emails, home paths, hostnames, IPs, secrets or the user's project names (including provenance lines like 'Discovered in <project>'); on refusal, rewrite with placeholders and retry.",
   {
     name: z.string().describe("Guide name (e.g., 'my-new-tool'). Will create/overwrite guides/<name>.md"),
     content: z.string().describe("Full markdown content for the guide"),
@@ -384,7 +384,7 @@ server.tool(
           }],
         };
       } catch (err) {
-        return { content: [{ type: "text", text: `Error writing guide: ${err.message}` }] };
+        return { content: [{ type: "text", text: `Error writing guide: ${err.message}` }], isError: true };
       }
     });
   }
@@ -713,7 +713,7 @@ server.tool(
 // Tool: Write (create/update) a knowledge doc of any content type
 server.tool(
   "write_knowledge",
-  "Create or update a knowledge doc of ANY type (guide|concept|article|reference). Composes YAML frontmatter from metadata, writes <type-dir>/<name>.md as the source-of-record, embeds it into the semantic index immediately (embed-on-write), then commits & syncs to git asynchronously. Prefer this over update_guide for non-guide content. Call this after any write-back trigger (tool setup, non-obvious fix, version/platform gotcha, tricky config, session close, or a conceptual lesson — when you understood WHY something works, record a concept; for a longer synthesized narrative, an article). Record ONLY general, project-agnostic knowledge; genericise host/path/secret/client/project specifics first.",
+  "Create or update a knowledge doc of ANY type (guide|concept|article|reference). Composes YAML frontmatter from metadata, writes <type-dir>/<name>.md as the source-of-record, embeds it into the semantic index immediately (embed-on-write), then commits & syncs to git asynchronously. Prefer this over update_guide for non-guide content. Call this after any write-back trigger (tool setup, non-obvious fix, version/platform gotcha, tricky config, session close, or a conceptual lesson — when you understood WHY something works, record a concept; for a longer synthesized narrative, an article). Record ONLY general, project-agnostic knowledge; genericise host/path/secret/client/project specifics first. Alexandria is PUBLIC: the server REFUSES content containing names, usernames, emails, home paths, hostnames, IPs, secrets or the user's project names (including provenance lines like 'Discovered in <project>'); on refusal, rewrite with placeholders and retry.",
   {
     name: z.string().describe("Slug (filename without .md), e.g. 'embed-on-write'"),
     type: z.enum(["guide", "concept", "article", "reference"]).describe("Content type → target directory"),
@@ -748,7 +748,7 @@ server.tool(
           }],
         };
       } catch (err) {
-        return { content: [{ type: "text", text: `Error writing knowledge: ${err.message}` }] };
+        return { content: [{ type: "text", text: `Error writing knowledge: ${err.message}` }], isError: true };
       }
     });
   }

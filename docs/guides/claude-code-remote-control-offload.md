@@ -89,10 +89,6 @@ Behaviour worth designing around:
 | `gh repo create --source . --push` fails "check access rights" | gh's `git_protocol` is ssh without keys; repo is still created — `git remote set-url origin https://github.com/<owner>/<repo>.git` and push (or `gh config set git_protocol https`) |
 | Pushes never arrive | open the mobile app to refresh its token (`/config` shows "No mobile registered"); check Focus/battery optimisation |
 
-## Related Tools
-
-- my-supervisor (7ports/my-supervisor): a PowerShell CLI implementing this pattern for any number of projects — `spider add <repo>`, `spider start -All`, keepalive with backoff, keep-awake, Startup-folder auto-start, `spider status/logs/doctor` (warns when a project isn't in auto mode).
-
 ---
 
 *Last updated: 2026-10-19*

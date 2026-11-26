@@ -1,10 +1,10 @@
 /**
  * Prometheus metrics for Project Alexandria MCP server.
- * Pushes to Monitoring Pushgateway every 30s (fire-and-forget — never blocks tool calls).
+ * Pushes to a Prometheus Pushgateway every 30s (fire-and-forget — never blocks tool calls).
  *
  * Optional env vars (metrics silently disabled if absent):
- *   ALEXANDRIA_PUSHGATEWAY_URL   https://monitoring.example.com/metrics/gateway
- *   PUSH_BEARER_TOKEN        Monitoring nginx bearer token
+ *   ALEXANDRIA_PUSHGATEWAY_URL   https://<your-monitoring-host>/metrics/gateway
+ *   PUSH_BEARER_TOKEN        bearer token for the gateway
  *   CLIENT_NAME              alexandria  (default)
  *   CLIENT_ENV               production  (default)
  */

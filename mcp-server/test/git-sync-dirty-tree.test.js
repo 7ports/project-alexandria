@@ -104,3 +104,33 @@ describe('syncCommitAndPush — dirty working tree (unrelated files)', () => {
     expect(fs.existsSync(path.join(workDir, '.git', 'rebase-apply'))).toBe(false);
   });
 });
+
+describe('syncCommitAndPush — commits only the doc it wrote', () => {
+  it('leaves unrelated STAGED changes out of the knowledge commit and off the remote', async () => {
+    const { workDir, unrelated } = makeRepoWithRemote();
+
+    // Someone else's staged work: an edit and a deletion. A bare `git commit` used to sweep
+    // both into the knowledge commit and push them to the public remote.
+    fs.writeFileSync(unrelated, 'staged by a human, not ready\n');
+    git(['add', 'unrelated.txt'], workDir);
+    git(['rm', '-q', 'seed.txt'], workDir);
+
+    fs.mkdirSync(path.join(workDir, 'guides'), { recursive: true });
+    fs.writeFileSync(path.join(workDir, 'guides', 'bar.md'), '# Bar\n');
+
+    const r = await syncCommitAndPush('guides/bar.md', 'docs(guide): create bar', {
+      cwd: workDir,
+      lockPath: path.join(workDir, '.git', 'alexandria-sync.lock'),
+      maxRetries: 2,
+    });
+
+    expect(r.committed).toBe(true);
+    expect(git(['show', '--name-only', '--format=', 'HEAD'], workDir).split('\n')).toEqual(['guides/bar.md']);
+    // Still pending locally (the rebase autostash restores them unstaged), never pushed.
+    const status = git(['status', '--short'], workDir);
+    expect(status).toContain('unrelated.txt');
+    expect(status).toContain('seed.txt');
+    expect(git(['ls-tree', '--name-only', '-r', 'origin/work-branch'], workDir)).toContain('seed.txt');
+    expect(git(['show', 'origin/work-branch:unrelated.txt'], workDir)).toBe('original content');
+  });
+});

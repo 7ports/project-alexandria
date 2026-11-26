@@ -143,7 +143,10 @@ async function syncCommitAndPush(relPath, message, opts = {}) {
     // 1. Stage + commit. "nothing to commit" is a no-op success.
     try {
       await gitExec(['add', relPath], cwd);
-      await gitExec(['commit', '-m', message], cwd);
+      // Commit ONLY this doc. A bare `git commit` takes the whole index, so anything else
+      // staged in the clone (a human's half-finished edit, a staged deletion, another tool's
+      // work) was swept into an unrelated knowledge commit and pushed to a public remote.
+      await gitExec(['commit', '-m', message, '--', relPath], cwd);
     } catch (err) {
       const blob = `${err.message || ''}${err.stdout || ''}${err.stderr || ''}`;
       if (/nothing to commit|no changes added/i.test(blob)) {

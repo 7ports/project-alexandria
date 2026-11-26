@@ -78,7 +78,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 Without this, the map controls (zoom, compass) will be unstyled.
 
 ## MapTiler Ocean Style
-For the my-app (and any nautical app), use the Ocean basemap:
+For a nautical or marine app, use the Ocean basemap:
 ```
 https://api.maptiler.com/maps/ocean/style.json?key=VITE_MAPTILER_API_KEY
 ```

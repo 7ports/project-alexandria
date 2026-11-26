@@ -12,8 +12,7 @@ embedding_version: 1
 
 # Fly.io Deployment — Node.js / TypeScript
 
-> Based on real-world deployment of a Node.js/Express SSE server (my-project-api, April 2026).
-> App region: yyz (Toronto). Deployed via flyctl from Windows (Git Bash).
+> Based on a real deployment of a Node.js/Express SSE server (April 2026), deployed via flyctl from Windows (Git Bash).
 
 ---
 

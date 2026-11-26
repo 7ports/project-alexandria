@@ -12,7 +12,7 @@ embedding_version: 1
 
 # Server-Sent Events (SSE)
 
-> Real-world experience from the a vehicle-tracking app project.
+> Real-world experience from a live vehicle-tracking app.
 > Backend: Express 5 + TypeScript · Frontend: React 18 + TypeScript (Vite)
 
 ---
@@ -288,4 +288,4 @@ Direct SSE header testing requires raw `http.request` because supertest buffers 
 
 ---
 
-*Last updated: 2026-04-05 — a vehicle-tracking app (my-project)*
+*Last updated: 2026-04-05*

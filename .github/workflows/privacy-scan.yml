@@ -1,0 +1,28 @@
+name: Privacy scan
+
+# Alexandria is a public repository. Every push and pull request, on every branch and path,
+# is scanned for personal or private details. The MCP server already refuses such writes
+# (mcp-server/lib/privacy-guard.js); this catches files edited by hand. CI checks generic
+# patterns only: the runner's identity is not the author's, so machine-derived personal terms
+# are checked locally by the server and by scripts/sync-docs.sh instead.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Scan tracked files
+        run: node scripts/privacy-scan.mjs --generic

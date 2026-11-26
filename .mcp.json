@@ -4,7 +4,7 @@
       "type": "stdio",
       "command": "node",
       "args": [
-        "/path/to/project-voltron\\src\\index.js"
+        "../project-voltron/src/index.js"
       ]
     }
   }

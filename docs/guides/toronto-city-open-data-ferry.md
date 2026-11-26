@@ -13,7 +13,6 @@ embedding_version: 1
 
 # Toronto City Open Data — Ferry Service Status API
 
-> Discovered during the a vehicle-tracking app project (my-project).
 > Last updated: 2026-04-05.
 
 ---
@@ -248,9 +247,3 @@ function parseEasternNaive(naive: string): string {
 
 ---
 
-## Project Usage Notes
-
-Used in **a vehicle-tracking app** (`my-project`):
-- Proxied via `server/src/routes/weather.ts` (or a dedicated `ferry-status.ts` route)
-- Frontend polls via `useAISStream` or a separate `useFerryStatus` hook
-- `LocationID 3789` is the only relevant record; all others are discarded at the proxy layer

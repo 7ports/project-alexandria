@@ -44,7 +44,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             set -euo pipefail
-            cd /opt/my-stack
+            cd /opt/my-app
             git fetch origin main
             git reset --hard origin/main
             cd monitoring
