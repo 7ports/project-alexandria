@@ -306,6 +306,12 @@
     "description": ""
   },
   {
+    "name": "unity-first-person-controller-cinemachine3-viewmodel",
+    "type": "guide",
+    "title": "Unity: First Person Controller with Cinemachine 3 and a URP Overlay Viewmodel",
+    "description": "Recipe for an FPS rig in Unity 6 + URP + Input System + Cinemachine 3: CharacterController body, a CameraRoot that a CinemachineCamera hard-locks to, "
+  },
+  {
     "name": "unity-in-game-video-capture-ffmpeg",
     "type": "guide",
     "title": "Unity: in-game video capture piped to ffmpeg, and capturing old commits",
