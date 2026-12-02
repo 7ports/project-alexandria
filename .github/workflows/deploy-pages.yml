@@ -3,6 +3,7 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
   pull_request:
     paths:
       - 'guides/**'
@@ -35,13 +36,11 @@ env:
   ONNXRUNTIME_NODE_INSTALL_CUDA: skip
 
 jobs:
-  deploy:
-    # Build + commit refreshed artifacts + publish Pages only on pushes to main.
-    if: github.event_name == 'push'
+  build:
+    # Build + commit refreshed artifacts + upload the Pages artifact, on pushes to main (or a
+    # manual run). Publishing happens in the separate `deploy` job below.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -113,8 +112,29 @@ jobs:
         with:
           path: docs
 
+  deploy:
+    # Separate job (GitHub's recommended layout). Deploying in the same job as the upload
+    # intermittently failed with 'No artifacts named "github-pages" were found' because the
+    # artifact was not yet visible a second after upload; by the time this job starts it is.
+    # One delayed retry covers any remaining lag.
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retrying
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
   embedding-drift-check:
