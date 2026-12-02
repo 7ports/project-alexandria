@@ -480,6 +480,12 @@
     "description": "Lessons from making a predicted dash/aim line match the real CharacterController movement: sweep the real capsule with skin, handle start-overlaps, ha"
   },
   {
+    "name": "blender-rerig-two-root-skeleton-for-unity-humanoid",
+    "type": "reference",
+    "title": "Blender: fix a two-root skeleton so Unity Humanoid can map it",
+    "description": "Hobby asset rigs often have a separate root bone for the spine chain and another for the pelvis or leg chain, plus generic names like Bone.0xx. Unity "
+  },
+  {
     "name": "claude-code-remote-control-auth-and-resume",
     "type": "reference",
     "title": "Claude Code Remote Control: setup-tokens are rejected; continuing an existing conversation",
