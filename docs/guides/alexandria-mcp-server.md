@@ -303,6 +303,19 @@ This means tool knowledge flows in both directions: Voltron improves its agent i
 - Supports CRUD operations on guides
 - Search uses simple case-insensitive text matching with context
 
+## When the shared history is rewritten
+
+If the repository's history is rewritten and force-pushed (for example to purge leaked personal data), each server follows the rewrite **in place**, with no re-clone. It does this at boot, on a stale read, or before its next push. It detects that `HEAD` and `origin/<branch>` share no commit, then:
+
+- moves the branch onto the new history, keeping unrelated uncommitted edits (a clashing edit goes into `git stash`);
+- re-applies docs the clone had written but not yet published, each one through the privacy guard;
+- parks anything flagged in `.git/alexandria-quarantine/`;
+- bundles the old local commits under `.git/`.
+
+Shallow clones are skipped, because a missing common ancestor there doesn't mean a rewrite. `knowledge_health` reports a realign and any quarantined docs. To trigger it by hand, run `npm run sync-now` in `mcp-server/`.
+
+A clone whose server predates this feature can't follow a rewrite. Its sync stops on a rebase conflict without pushing. Update it once by hand with `git fetch origin && git reset --keep origin/main`, then restart the server.
+
 ## Troubleshooting
 
 | Issue | Solution |

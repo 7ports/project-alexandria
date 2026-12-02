@@ -844,5 +844,14 @@ try { guidesTotal.set(getGuideFiles().length); } catch (_) {}
 // sync and let the TTL elapse before the first background refresh-on-read.
 if (refreshLib) { try { refreshLib.setLastSyncOk(Date.now()); } catch (_) {} }
 startupSelfHeal(); // fire-and-forget; does not block server.connect
+// Pull peers' writes (and follow an upstream history rewrite, see lib/history-realign.js)
+// shortly after boot instead of waiting for the first stale read. Background, never blocks.
+if (refreshLib) {
+  setTimeout(() => {
+    refreshLib
+      .refreshFromRemote({ store: getStore() })
+      .catch((err) => console.error(`[alexandria] boot refresh failed: ${err.message}`));
+  }, 5000).unref();
+}
 const transport = new StdioServerTransport();
 await server.connect(transport);

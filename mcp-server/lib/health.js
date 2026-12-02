@@ -136,12 +136,26 @@ function knowledgeHealth(store, opts = {}) {
     conflict_file: s.conflict_file || null,
     last_sync_ok: s.last_sync_ok ? new Date(s.last_sync_ok).toISOString() : null,
   };
+  // Upstream history rewrite followed in place (history-realign.js), if it happened this process.
+  let r = {};
+  try {
+    r = require('./history-realign').realignState || {};
+  } catch {
+    r = {};
+  }
+  sync.realign = {
+    realigned_at: r.realigned_at ? new Date(r.realigned_at).toISOString() : null,
+    reapplied: r.reapplied || [],
+    quarantined: r.quarantined || [],
+    error: r.error || null,
+  };
 
   const indexProblems = index.available
     ? index.not_indexed.length + index.not_on_disk.length + index.stale.length +
       index.zero_chunks.length + index.mistyped.length
     : 1;
-  const healthy = indexProblems === 0 && !manifest.dirty && !sync.sync_conflict;
+  const healthy = indexProblems === 0 && !manifest.dirty && !sync.sync_conflict
+    && !sync.realign.error && sync.realign.quarantined.length === 0;
 
   return { healthy, disk: { count: disk.size, by_type: byType }, index, manifest, sync };
 }
@@ -182,6 +196,13 @@ function formatHealth(h) {
     `git sync: ${h.sync.sync_conflict ? `CONFLICT on ${h.sync.conflict_file} — needs manual reconciliation` : 'no conflict'}` +
       `; last successful sync this process: ${h.sync.last_sync_ok || 'none yet'}`
   );
+  const ra = h.sync.realign || {};
+  if (ra.error) out.push(`history realign FAILED: ${ra.error}. This clone is still on the old history; re-clone it.`);
+  if (ra.realigned_at) {
+    out.push(`upstream history was rewritten; this clone followed it at ${ra.realigned_at}`
+      + ` (re-applied ${ra.reapplied.length} local doc(s)).`);
+  }
+  out.push(...list('QUARANTINED by the privacy guard during realign (kept under .git/alexandria-quarantine/, not published; genericise and re-write them)', ra.quarantined || []));
 
   if (!h.healthy) {
     out.push('');

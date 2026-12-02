@@ -102,6 +102,17 @@ The `alexandria` MCP server will now be available in all conversations.
 
 In your first conversation after installing, ask Claude to call `get_onboarding`. This returns the collaborative maintenance contract and memory templates. Claude should save these to its memory system so the maintenance behavior persists across conversations.
 
+### Staying in sync
+
+The server keeps its clone current by itself: it pulls shortly after starting, when a read finds the clone more than two minutes stale, and before every push. If the shared history is ever rewritten (for example to purge data that should never have been published), it follows the rewrite **in place** instead of needing a re-clone:
+
+- It notices that the clone and GitHub no longer share any commit.
+- It moves the clone onto the new history. Uncommitted edits are kept; if one clashes with the rewrite, it goes into `git stash`.
+- It re-applies any docs this clone wrote that hadn't been published yet, but only those that pass the privacy check. Anything flagged is parked in `.git/alexandria-quarantine/`, never published.
+- Old local commits are bundled under `.git/` so nothing is lost. `knowledge_health` reports what happened.
+
+To run it by hand: `cd mcp-server && npm run sync-now`. A clone running a server version from before this feature can't follow a rewrite by itself; update it once with `git fetch origin && git reset --keep origin/main` (or re-clone).
+
 ## Local preview
 
 Preview the docs site locally exactly as it appears on GitHub Pages (with `docs/` as the web root) using the bundled zero-dependency Node server:

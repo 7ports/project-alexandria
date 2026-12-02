@@ -31,6 +31,7 @@ const path = require('path');
 
 const { withLock } = require('./sync-lock');
 const { reconcileIndex } = require('./reindex');
+const { realignIfRewritten } = require('./history-realign');
 
 // __dirname is mcp-server/lib → repo root is two levels up.
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -140,6 +141,10 @@ async function refreshFromRemote({ store, branch, noGit = false, cwd = REPO_ROOT
     const br = branch || (await currentBranch(cwd).catch(() => 'main'));
 
     const before = (await gitExec(['rev-parse', 'HEAD'], cwd)).stdout.trim();
+    let oldUpstream = null;
+    try {
+      oldUpstream = (await gitExec(['rev-parse', '--verify', '-q', `refs/remotes/origin/${br}`], cwd)).stdout.trim() || null;
+    } catch (_) { /* no remote-tracking ref yet */ }
 
     try {
       await gitExec(['fetch', 'origin', br], cwd);
@@ -147,6 +152,24 @@ async function refreshFromRemote({ store, branch, noGit = false, cwd = REPO_ROOT
       // Offline / no remote: the local index is still correct; try again next TTL.
       console.error(`[alexandria] refresh fetch failed (serving local index): ${err.message}`);
       return { ok: false, reason: 'fetch-failed', reconciled: 0 };
+    }
+
+    // Upstream history rewritten? Follow it in place (see history-realign.js), then reindex
+    // whatever changed between the old and new trees.
+    const realign = await realignIfRewritten({ gitExec, cwd, branch: br, oldUpstream });
+    if (realign.reason === 'realign-failed') return { ok: false, reason: 'realign-failed', reconciled: 0 };
+    if (realign.realigned) {
+      let reconciledAfterRealign = 0;
+      if (store) {
+        const { stdout } = await gitExec(['diff', '--name-only', before, realign.after], cwd);
+        const changedPaths = stdout.split('\n').map((s) => s.trim()).filter(Boolean);
+        if (changedPaths.length) {
+          const res = await reconcileIndex(store, changedPaths);
+          reconciledAfterRealign = (res.reembedded || 0) + (res.deleted || 0);
+        }
+      }
+      setLastSyncOk(Date.now());
+      return { ok: true, reason: 'realigned', reconciled: reconciledAfterRealign };
     }
 
     const remote = (await gitExec(['rev-parse', `origin/${br}`], cwd)).stdout.trim();

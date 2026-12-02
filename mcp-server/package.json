@@ -11,7 +11,8 @@
     "start": "node index.js",
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.js",
-    "doctor": "node scripts/doctor.mjs"
+    "doctor": "node scripts/doctor.mjs",
+    "sync-now": "node scripts/sync-now.mjs"
   },
   "devDependencies": {
     "ml-kmeans": "^6.0.0",

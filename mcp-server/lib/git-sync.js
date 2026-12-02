@@ -24,6 +24,7 @@
 const { execFile } = require('child_process');
 const path = require('path');
 const { withLock } = require('./sync-lock');
+const { realignIfRewritten } = require('./history-realign');
 const {
   incSyncRetry,
   incSyncFailure,
@@ -174,6 +175,13 @@ async function syncCommitAndPush(relPath, message, opts = {}) {
       };
     }
 
+    // What origin/<branch> pointed at before we fetch: if the fetch reveals an upstream
+    // history rewrite, history-realign uses it to tell this clone's own docs apart.
+    let oldUpstream = null;
+    try {
+      oldUpstream = (await gitExec(['rev-parse', '--verify', '-q', `refs/remotes/origin/${branch}`], cwd)).stdout.trim() || null;
+    } catch (_) { /* no remote-tracking ref yet */ }
+
     // 2. Rebase-onto-remote then push, retrying on a racing peer push.
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
@@ -182,6 +190,14 @@ async function syncCommitAndPush(relPath, message, opts = {}) {
         // Offline / no remote: keep the local commit; it propagates next sync.
         console.error(`[alexandria] git fetch failed (saved locally, will sync later): ${err.message}`);
         return { committed: true, pushed: false, branch, remote: 'origin', reason: 'fetch-failed', error: err.message };
+      }
+
+      // Upstream history rewritten (no common commit)? Move onto it first. Rebasing here
+      // would replay the entire old history, and pushing it would undo the rewrite.
+      const realign = await realignIfRewritten({ gitExec, cwd, branch, oldUpstream });
+      if (realign.reason === 'realign-failed') {
+        incSyncFailure();
+        return { committed: true, pushed: false, branch, remote: 'origin', reason: 'history-rewritten-realign-failed' };
       }
 
       try {
