@@ -286,6 +286,4 @@ Direct SSE header testing requires raw `http.request` because supertest buffers 
 
 ---
 
----
-
 *Last updated: 2026-04-05*
