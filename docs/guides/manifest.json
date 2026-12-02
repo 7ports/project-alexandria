@@ -414,6 +414,12 @@
     "description": "Embeddings differ in the last bits across CPUs and UMAP/k-means amplify that, so a byte-for-byte 'is the committed artifact fresh?' check flaps betwee"
   },
   {
+    "name": "public-knowledge-base-privacy-must-be-enforced-at-write",
+    "type": "concept",
+    "title": "A public knowledge base's privacy rule must be enforced on the write path, not just requested",
+    "description": "Agents writing to a shared, published knowledge base leaked their user's name, home paths and private project names despite a clear written rule, most"
+  },
+  {
     "name": "theme-tokens-must-reach-svg-and-canvas",
     "type": "concept",
     "title": "A light/dark theme is only as complete as the places its tokens can reach",
@@ -496,6 +502,12 @@
     "type": "reference",
     "title": "Free / cheap low-poly rigged character & monster sources (Unity-compatible) — licensing gotchas",
     "description": "Where to get free CC0 low-poly rigged humanoids and monsters, which share rigs, and the licence traps (Quaternius QAL, Meshy CC BY, Tripo free non-com"
+  },
+  {
+    "name": "git-filter-repo-purge-history-gotchas",
+    "type": "reference",
+    "title": "git filter-repo: purging personal data from a public repo's history (gotchas)",
+    "description": "Rewriting history to remove leaked names, paths or secrets with git filter-repo: install it with pip and run it as `python -m git_filter_repo`, keep i"
   },
   {
     "name": "headless-chrome-screenshots-color-scheme-webgl-narrow-viewports",
