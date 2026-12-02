@@ -576,6 +576,12 @@
     "description": "Why Transformers.js (Node) fails to load a freshly cached model on Windows with a sharing violation, and the buffer-loading fix that retries can't mat"
   },
   {
+    "name": "unity-batchmode-humanoid-clip-preview-rendering",
+    "type": "reference",
+    "title": "Unity: rendering Humanoid clip previews in edit/batch mode (PlayableGraph + baked meshes)",
+    "description": "How to render accurate pose contact sheets of Humanoid FBX clips headlessly. Covers PlayableGraph evaluation, why SkinnedMeshRenderer shows stale skin"
+  },
+  {
     "name": "unity-batchmode-saveopenscenes-untitled",
     "type": "reference",
     "title": "Unity batch mode: SaveOpenScenes cancels on untitled scene",
