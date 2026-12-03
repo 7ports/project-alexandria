@@ -456,6 +456,12 @@
     "description": "Run play-mode checks from an editor runner that writes result files; defer script recompiles during the run; isCompiling stays true while a deferred c"
   },
   {
+    "name": "unity-runtime-skinned-mesh-dismemberment",
+    "type": "concept",
+    "title": "Runtime dismemberment of any Unity Humanoid skinned mesh",
+    "description": "Segment map from skin weights + connected pieces, mesh cutting along chunk planes with interpolated bone weights, index-buffer hiding, BakeMesh severe"
+  },
+  {
     "name": "unity-ui-toolkit-editor-setup-gotchas",
     "type": "concept",
     "title": "Unity UI Toolkit: pitfalls when building UI from editor scripts",
