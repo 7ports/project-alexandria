@@ -498,6 +498,12 @@
     "description": "Remote Control refuses CLAUDE_CODE_OAUTH_TOKEN (inference-only) even when a full login exists; and how to bring an existing terminal conversation into"
   },
   {
+    "name": "cmu-mocap-bvh-to-unity-humanoid",
+    "type": "reference",
+    "title": "CMU mocap BVH → Blender → Unity Humanoid (plus clip-preview gotchas)",
+    "description": "Working pipeline for the CMU Graphics Lab mocap (cgspeed BVH) into Unity Humanoid: re-bake onto the frame-1 T-pose, fix Blender's 250-frame padding, a"
+  },
+  {
     "name": "docker-agent-git-failures-large-bind-mount",
     "type": "reference",
     "title": "Two distinct git failure modes for containerized coding agents on Docker Desktop (Windows) with a large bind-mounted repo",
