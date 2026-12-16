@@ -246,6 +246,12 @@
     "description": ""
   },
   {
+    "name": "reverse-engineer-audacity-edits",
+    "type": "guide",
+    "title": "Recovering how a clip was edited in Audacity",
+    "description": "Audacity keeps last-used effect settings, autosave project XML and session block audio on disk; read them (plus signal analysis) to recover an editing"
+  },
+  {
     "name": "sse-server-sent-events",
     "type": "guide",
     "title": "Server-Sent Events (SSE)",

@@ -207,6 +207,7 @@ Never edit `theme.css` by hand; a PR check (`build-theme.mjs --check`) fails if 
 | [Publishing to npm — 2FA / access token gotcha](guides/npm-publish-2fa-tokens.md) |  |
 | [R / Rscript on Windows — Setup Guide](guides/r-windows-setup.md) |  |
 | [Rancher Desktop on Windows (Colima equivalent)](guides/rancher-desktop-windows.md) |  |
+| [Recovering how a clip was edited in Audacity](guides/reverse-engineer-audacity-edits.md) | Audacity keeps last-used effect settings, autosave project XML and session block audio on disk; read them (plus signal analysis) to recover an editing |
 | [Server-Sent Events (SSE)](guides/sse-server-sent-events.md) |  |
 | [steamcmd — uploading game builds to Steam (SteamPipe) on Windows](guides/steamcmd-steampipe-uploads.md) |  |
 | [Supertest](guides/supertest.md) |  |
