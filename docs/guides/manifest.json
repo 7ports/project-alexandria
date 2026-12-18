@@ -12,6 +12,12 @@
     "description": "A custom MCP server that exposes Project Alexandria's tooling setup guides as searchable, queryable resources. This allows Claude to access documentat"
   },
   {
+    "name": "audacity-effects-headless-port",
+    "type": "guide",
+    "title": "Running Audacity effects headless",
+    "description": "Audacity has no headless mode; port its effects (Normalize, SBSMS Change Pitch, SoX Reverb, Distortion) from source for sample-exact batch processing."
+  },
+  {
     "name": "aws-cli",
     "type": "guide",
     "title": "AWS CLI v2",
