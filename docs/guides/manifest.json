@@ -324,6 +324,12 @@
     "description": "captureFramerate + AsyncGPUReadback piped to ffmpeg for smooth unattended capture in built players; row-order and NVENC gotchas; a virtual-gamepad bot"
   },
   {
+    "name": "unity-macos-dev-setup",
+    "type": "guide",
+    "title": "Unity on an Apple silicon Mac — setup and gotchas",
+    "description": ""
+  },
+  {
     "name": "unity-openfracture-runtime-mesh-slicing",
     "type": "guide",
     "title": "Unity — Runtime Mesh Slicing with OpenFracture",

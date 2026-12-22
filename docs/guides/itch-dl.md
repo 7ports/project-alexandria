@@ -14,6 +14,23 @@ status: verified
 embedding_version: 1
 ---
 
+---
+id: itch-dl
+type: guide
+title: itch-dl (download itch.io games and assets from the CLI)
+summary: "Install itch-dl with pip --user on Windows or uv tool on macOS, find its exe off-PATH, authenticate with a full itch.io API key (butler's key is rejected), and what a download contains (files/, metadata.json, site.html with free-text licence)."
+tags:
+  - itch.io
+  - itch-dl
+  - python
+  - pip
+  - windows
+  - macos
+  - cli
+status: verified
+embedding_version: 1
+---
+
 # itch-dl (download itch.io games and assets from the CLI)
 
 `itch-dl` is a Python CLI that bulk-downloads itch.io games, asset packs and game jams. It downloads via the itch.io API, so it needs an API key. It only fetches free items or items in your library; it does not bypass paywalls.
@@ -32,6 +49,15 @@ python -m pip install --user itch-dl     # 1.0.0 as of 2026-10; needs Python 3.1
   Call it by full path (scripts can resolve it with `shutil.which('itch-dl')` falling back to that dir), or add the dir to the user PATH.
 - If `python3` opens the Microsoft Store or does nothing, it's the Store stub: use `python` or `py` instead.
 - Check the install: `itch-dl --help`. `pip show itch-dl` gives the version (there's no `--version` flag; it prints usage).
+
+## Install (macOS, verified 2026-12)
+
+```bash
+uv tool install itch-dl     # lands in ~/.local/bin/itch-dl
+```
+
+- Homebrew's Python refuses `pip install --user` (PEP 668 "externally managed environment"); `uv tool install` (or pipx, or a venv) is the clean route.
+- `~/.local/bin` is often not on PATH; scripts should also look for `~/.local/bin/itch-dl` explicitly.
 
 ## Authenticate
 
