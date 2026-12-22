@@ -327,7 +327,7 @@
     "name": "unity-macos-dev-setup",
     "type": "guide",
     "title": "Unity on an Apple silicon Mac — setup and gotchas",
-    "description": ""
+    "description": "Setting up a Mac for Unity 6 work with macOS/iOS targets: Rosetta 2 still required by the arm64 Editor (batch mode silently exits 0 without it), git-l"
   },
   {
     "name": "unity-openfracture-runtime-mesh-slicing",

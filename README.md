@@ -219,7 +219,7 @@ Never edit `theme.css` by hand; a PR check (`build-theme.mjs --check`) fails if 
 | [Transformers.js — In-Browser Embeddings (no backend)](guides/transformers-js-browser-embeddings.md) | > |
 | [Trello MCP Server](guides/trello-mcp-server.md) |  |
 | [Unity asmdef: Referencing Assembly-CSharp from Test Assemblies](guides/unity-asmdef-assembly-csharp-reference.md) |  |
-| [Unity on an Apple silicon Mac — setup and gotchas](guides/unity-macos-dev-setup.md) |  |
+| [Unity on an Apple silicon Mac — setup and gotchas](guides/unity-macos-dev-setup.md) | Setting up a Mac for Unity 6 work with macOS/iOS targets: Rosetta 2 still required by the arm64 Editor (batch mode silently exits 0 without it), git-l |
 | [Unity URP 2D — ParticleSystem renders magenta / ignores color](guides/unity-urp-2d-particle-materials.md) |  |
 | [Unity URP — Particle System colors render magenta / ignore Start Color](guides/unity-urp-particle-material-color.md) |  |
 | [Unity — Editing the Physics2D Layer Collision Matrix from a Script (persisted)](guides/unity-physics2d-layer-collision-matrix-scripting.md) |  |
