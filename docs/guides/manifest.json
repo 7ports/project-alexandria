@@ -552,6 +552,12 @@
     "description": "Headless Chrome follows the OS colour scheme (force with --force-dark-mode or --blink-settings=preferredColorScheme=1), needs --enable-unsafe-swiftsha"
   },
   {
+    "name": "ios-device-testing-cli-xcode27",
+    "type": "reference",
+    "title": "iOS on-device testing from the command line (Xcode 27, free or paid Apple ID): gotchas",
+    "description": "Getting xcodebuild + devicectl to build, sign, install, launch and screenshot on a real iPhone without the Xcode GUI: Team ID only available from the "
+  },
+  {
     "name": "jsdom-test-static-site-fetch-routing",
     "type": "reference",
     "title": "jsdom: test a static site's client-side fetch + routing against a local server",
