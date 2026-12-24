@@ -624,6 +624,12 @@
     "description": "Headless -executeMethod builds exit 0 but build nothing when the script calls SaveOpenScenes; open a saved scene first and exit with EditorApplication"
   },
   {
+    "name": "unity-batchmode-upgrade-late-migrations",
+    "type": "reference",
+    "title": "Unity: upgrading a project in batch mode misses late asset migrations",
+    "description": "After a -batchmode -quit upgrade, URP pipeline assets stay on the old version until an Editor runs for some frames; add a settle launch that ticks, sa"
+  },
+  {
     "name": "unity-character-controller-gotchas",
     "type": "reference",
     "title": "Unity — CharacterController & Editor-Automation Gotchas",
