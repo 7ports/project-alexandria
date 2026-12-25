@@ -23,4 +23,4 @@ Companion to the `steamcmd-steampipe-uploads` guide, which covers Windows. A Mac
 - **Build scripts:** the same app and depot VDF files work with forward-slash absolute paths.
 - **Harmless noise:** "Unexpected thread race for CIOPollingHelper construction", "BIsValid()" and "work processing queue not empty".
 - **Success:** as on Windows, look for `Successfully finished AppID <id> build (BuildID <n>)`, not the exit code.
-- **The upload log doesn't confirm SetLive.** To check a branch, run `+app_info_update 1 +app_info_print <appid>` and compare the branch's build ID.
+- **The upload log doesn't mention SetLive.** `+app_info_print <appid>` doesn't settle it for a password-protected branch: it lists only the public branch and `"privatebranches" "1"`. Check App Admin > SteamPipe > Builds instead.
