@@ -626,8 +626,8 @@
   {
     "name": "unity-batchmode-upgrade-late-migrations",
     "type": "reference",
-    "title": "Unity: upgrading a project in batch mode misses late asset migrations",
-    "description": "After a -batchmode -quit upgrade, URP pipeline assets stay on the old version until an Editor runs for some frames; add a settle launch that ticks, sa"
+    "title": "Unity: upgrading and checking projects unattended in batch mode",
+    "description": "Gotchas for unattended Unity upgrades: late URP asset migrations, executeMethod callbacks lost on domain reload, transient compile errors, packages th"
   },
   {
     "name": "unity-character-controller-gotchas",
