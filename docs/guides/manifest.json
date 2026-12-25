@@ -606,6 +606,12 @@
     "description": "Scryfall bulk files (oracle_cards, art_tags, oracle_tags) — structure, keys, gotchas (User-Agent required, tags are jsonl.gz)."
   },
   {
+    "name": "steamcmd-uploads-from-macos",
+    "type": "reference",
+    "title": "steamcmd uploads from macOS",
+    "description": "Installing, logging in and uploading SteamPipe builds from a Mac, and what differs from Windows"
+  },
+  {
     "name": "transformers-js-windows-model-lock",
     "type": "reference",
     "title": "Transformers.js on Windows: 'system error number 13' loading an ONNX model",
