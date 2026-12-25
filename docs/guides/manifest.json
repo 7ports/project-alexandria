@@ -576,6 +576,12 @@
     "description": "onnxruntime-node's linux-x64 postinstall downloads CUDA GPU binaries from GitHub releases; when that asset 404s, npm install fails. Set ONNXRUNTIME_NO"
   },
   {
+    "name": "pico-8-macos-and-touch-input",
+    "type": "reference",
+    "title": "PICO-8 on macOS (headless, export, shrinko8) and reading screen taps in the HTML export",
+    "description": "Mac binary path and first-launch hang, shrinko8 in a project venv, testing an HTML export in the iOS Simulator, and how touches on the canvas reach th"
+  },
+  {
     "name": "pico-8-mobile-distribution",
     "type": "reference",
     "title": "PICO-8 on phones: no native mobile export; ship the HTML export",
