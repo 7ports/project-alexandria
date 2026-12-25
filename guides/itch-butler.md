@@ -21,6 +21,13 @@ butler is itch.io's command-line tool for uploading game builds. It uploads only
   `Signer: CN=itch corp., O=itch corp., L=San Francisco, S=California, C=US`.
   The `/signature/default` broth URL is itch's binary patch-signature format, not a checksum you can compare.
 
+## Install (macOS) [VERIFIED 2026-12, v15.32.0, Apple silicon]
+
+- **Don't use Homebrew's `butler`:** it is an unrelated app with the same name.
+- **Official download:** the same broth URLs with `darwin-arm64` in place of `windows-amd64`.
+- Unpack into its own folder, keep the files together, and symlink `butler` into a folder on PATH.
+- **Verify:** `codesign -dv --verbose=2 <butler>` should name itch corp. as the authority.
+
 ## Gotcha: an old copy bundled with the itch app
 
 - **Where it lives:** if the itch desktop app is installed, it keeps its own butler at
@@ -50,9 +57,20 @@ butler push <build-dir> <user>/<game>:<channel> --userversion <version>
   that platform; `web`/`html5`/`webgl` makes it a browser upload.
 - **The game slug is what's in the page URL**, typos included (e.g. a page created as `my-gmae` stays `user/my-gmae`).
 - **After a push**, `butler status user/game:channel` shows the build as processing, then `√ #<build>` once ready (under a minute for a small web build).
+- **Dry run:** `--dry-run` lists every file that would be uploaded and uploads nothing. Use it to check ignore patterns.
 - **Browser games still need page settings** on the itch dashboard (butler can't set them): Kind of project = HTML, the upload ticked "This file will be played in the browser", an embed size, and visibility.
 - **Testers:** keep the page **Restricted** and share a password or download keys. Testers must
   *claim* a key to their account for the itch app to see the game.
+
+## Unity desktop builds: leave out the debug folders [VERIFIED 2026-12]
+
+Unity 6000.7 writes Burst debug info for a Windows Mono build to
+`<Name>_BackUpThisFolder_ButDontShipItWithYourGame`, so a script that only ignores `*_DoNotShip`
+starts shipping it after an upgrade. `--ignore` can be repeated; pass both:
+
+```
+--ignore "*_DoNotShip" --ignore "*_ButDontShipItWithYourGame"
+```
 
 ## PICO-8 web builds on itch [VERIFIED 2026-10]
 
